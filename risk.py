@@ -12,6 +12,7 @@ def load(source=DATA):
         raise ValueError("Prices must be present and positive")
     return prices.pct_change().iloc[1:]
 
+
 def weights(a):
     if not 0 <= a <= 1:
         raise ValueError("Weight of A must be between 0 and 1")
@@ -20,6 +21,12 @@ def weights(a):
 
 def portfolio_returns(returns, w):
     return returns.to_numpy() @ w
+
+
+def value_path(daily):
+    growth = np.cumprod(1 + daily)
+    return np.concatenate([[1.0], growth])
+
 
 if __name__ == "__main__":
     r = load()
@@ -31,4 +38,7 @@ if __name__ == "__main__":
     daily = portfolio_returns(r, w)
     print(daily.shape)
     print(daily[:3])
-    
+
+    print(value_path(np.array([-0.1, 0.1])))
+    path = value_path(daily)
+    print(len(path), path[-1])
