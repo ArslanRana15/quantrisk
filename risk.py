@@ -28,6 +28,11 @@ def value_path(daily):
     return np.concatenate([[1.0], growth])
 
 
+def max_drawdown(path):
+    peak = np.maximum.accumulate(path)
+    return float((path / peak - 1).min())
+
+
 if __name__ == "__main__":
     r = load()
     print(r.shape)
@@ -42,3 +47,6 @@ if __name__ == "__main__":
     print(value_path(np.array([-0.1, 0.1])))
     path = value_path(daily)
     print(len(path), path[-1])
+
+    print(max_drawdown(np.array([100, 120, 90, 110])))
+    print(max_drawdown(path))
