@@ -33,6 +33,12 @@ def max_drawdown(path):
     return float((path / peak - 1).min())
 
 
+def stress(a, shock, value=100_000):
+    if not -1 <= shock <= 1:
+        raise ValueError("Shock must be between -1 and 1")
+    return float(value * weights(a)[0] * shock)
+
+
 if __name__ == "__main__":
     r = load()
     print(r.shape)
@@ -50,3 +56,5 @@ if __name__ == "__main__":
 
     print(max_drawdown(np.array([100, 120, 90, 110])))
     print(max_drawdown(path))
+
+    print(stress(0.4, -0.10))
