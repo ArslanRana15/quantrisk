@@ -12,8 +12,23 @@ def load(source=DATA):
         raise ValueError("Prices must be present and positive")
     return prices.pct_change().iloc[1:]
 
+def weights(a):
+    if not 0 <= a <= 1:
+        raise ValueError("Weight of A must be between 0 and 1")
+    return np.array([a, 0.6 * (1 - a), 0.4 * (1 - a)])
+
+
+def portfolio_returns(returns, w):
+    return returns.to_numpy() @ w
 
 if __name__ == "__main__":
     r = load()
     print(r.shape)
     print(r.head())
+
+    w = weights(0.4)
+    print(w)
+    daily = portfolio_returns(r, w)
+    print(daily.shape)
+    print(daily[:3])
+    
