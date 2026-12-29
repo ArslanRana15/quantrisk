@@ -33,28 +33,38 @@ def max_drawdown(path):
     return float((path / peak - 1).min())
 
 
+def daily_volatility(returns, w):
+    X = returns.to_numpy()
+    X = X - X.mean(axis=0)
+    cov = X.T @ X / (len(X) - 1)
+    return float(np.sqrt(w @ cov @ w))
+
+
+def var95(daily):
+    return float(np.quantile(-daily, 0.95))
+
+
 def stress(a, shock, value=100_000):
     if not -1 <= shock <= 1:
         raise ValueError("Shock must be between -1 and 1")
     return float(value * weights(a)[0] * shock)
 
 
-if __name__ == "__main__":
-    r = load()
-    print(r.shape)
-    print(r.head())
-
-    w = weights(0.4)
-    print(w)
-    daily = portfolio_returns(r, w)
-    print(daily.shape)
-    print(daily[:3])
-
-    print(value_path(np.array([-0.1, 0.1])))
+def analyse(returns, a=0.5):
+    w = weights(a)
+    daily = portfolio_returns(returns, w)
     path = value_path(daily)
-    print(len(path), path[-1])
+    return {
+        "observations": len(daily),
+        "total_return": float(path[-1] - 1),
+        "annual_vol": daily_volatility(returns, w) * 252 ** 0.5,
+        "daily_var95": var95(daily),
+        "max_drawdown": max_drawdown(path),
+    }
 
-    print(max_drawdown(np.array([100, 120, 90, 110])))
-    print(max_drawdown(path))
 
-    print(stress(0.4, -0.10))
+if __name__ == "__main__":
+    results = analyse(load(), 0.4)
+    for name, number in results.items():
+        print(name, number)
+    print("stress", stress(0.4, -0.10))
