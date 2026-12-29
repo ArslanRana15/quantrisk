@@ -18,7 +18,6 @@ QuantRisk AI measures the risk of a three-asset portfolio in Python and exposes 
 - [Verification](#verification)
 - [Getting started](#getting-started)
 - [Roadmap](#roadmap)
-- [How this was built](#how-this-was-built)
 
 ## Example
 
@@ -241,7 +240,3 @@ Quit and reopen Claude Desktop, then ask a question in a new chat.
 - [ ] Expected Shortfall, to measure the average loss beyond VaR
 - [ ] Shocks to all three assets, with each one's contribution to the loss
 - [ ] A structured evaluation of how the AI handles ambiguous questions
-
-## How this was built
-
-I am a second-year Applied Mathematics student at Queen's University, minoring in Statistics. I built this project while learning Python, following a reference guide and using Claude for much of the code and documentation. My focus is on understanding the mathematics, checking the results, and using AI where it helps without trusting it to do the calculations.
