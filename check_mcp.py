@@ -1,4 +1,5 @@
 import asyncio
+import json
 import sys
 from pathlib import Path
 
@@ -19,6 +20,9 @@ async def main():
             print(good.content[0].text)
             bad = await session.call_tool("scenario", {"weight_pct": 140, "shock_pct": -10})
             print("140% rejected:", bad.isError)
+            assert json.loads(good.content[0].text)["change_cad"] == -4000
+            assert bad.isError
+            print("All checks passed")
 
 
 asyncio.run(main())
